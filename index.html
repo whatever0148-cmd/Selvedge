@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selvedge | A language for weaving</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 48 48" width="47" height="47" aria-hidden="true"><path d="M4 11H44M4 24H44M4 37H44" stroke="#b74324" stroke-width="8"/><path d="M11 3V45M24 3V45M37 3V45" stroke="#e37536" stroke-width="8"/><path d="M4 11H18M30 11H44M17 24H31M4 37H18M30 37H44" stroke="#b74324" stroke-width="8"/></svg>Selvedge</div>
+  <span class="subtitle">A language for weaving</span>
+  <button id="guide">Language guide</button>
+  <button id="export" class="filled"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Export draft</button>
+</header>
+<main>
+ <div id="gallery" role="group" aria-label="Example gallery"></div>
+ <div class="work">
+  <section class="editor">
+   <div class="toolbar"><h1 id="filename">Source</h1><button id="restore">Restore example</button></div>
+   <div class="code">
+    <div id="numbers" aria-hidden="true"></div>
+    <pre id="colour" aria-hidden="true"></pre>
+    <textarea id="source" maxlength="12000" aria-label="Selvedge source, compiles as you type" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+   </div>
+   <div class="status"><span id="position"></span><span id="live">Live compiler</span></div>
+   <div class="result">
+    <div id="report" role="status"></div>
+    <div id="links"></div>
+   </div>
+  </section>
+  <section class="sample">
+    <div class="toolbar"><h2>Woven sample</h2><div class="faces" role="group" aria-label="View side"><button id="front" aria-pressed="true">Front</button><button id="back" aria-pressed="false">Back</button></div></div>
+    <div class="stage">
+     <div id="swatch"><canvas id="cloth" tabindex="0" role="img" aria-label="Woven sample. Arrow keys inspect crossings. Enter goes to source."></canvas><div id="mark" hidden></div></div>
+     <p id="empty" hidden>Fix the source to weave this sample.</p>
+    </div>
+    <div class="foot"><div id="stats"></div><button id="inspect">Inspect a crossing</button></div>
+    <p id="detail" aria-live="polite"></p>
+  </section>
+ </div>
+</main>
+<dialog id="help">
+ <form method="dialog"><button>Close</button></form>
+ <h2>Language guide</h2>
+ <p>Vertical threads form the warp. Each horizontal thread is one pick of weft. In a weave, <b>1</b> puts warp on top and <b>0</b> puts weft on top.</p>
+ <pre>thread ink = #173f63
+thread flax = #ffe6af
+weave rib = "10"
+warp 16 [ink]
+limit 2
+repeat 4 {
+  band 2 flax rib step 1
+}</pre>
+ <p><b>thread</b> takes a six-digit hex colour or an earlier thread. <b>weave</b> takes a quoted binary pattern or an earlier weave. Append <b>mirror</b> to alternate forward and reflected repeats.</p>
+ <p><b>warp 16 [ink flax]</b> cycles through colours across 16 ends. <b>pick flax rib</b> adds one row. <b>band 8 flax rib step -1</b> adds eight rows. Each row shifts the pattern start by the step before reflection. Every band starts at offset zero.</p>
+ <p><b>repeat</b> runs a block of picks, bands or nested repeats. Names are case-sensitive. Use <b>//</b> for comments. Spaces and newlines separate tokens.</p>
+ <p><b>limit</b> sets the maximum run of exposed crossings for any one yarn on either side. The default is 5. Warnings trace the first excess crossing to its digit and row command. Counts stop at the swatch edges. This check does not model tension or guarantee a usable textile.</p>
+ <p>Up to 96 ends and 96 picks, six loop levels and 64 bits per weave. The back flips left to right. Click a crossing or focus the cloth and use arrows. Enter selects its pattern digit. Escape clears the selection.</p>
+ <p>Export saves a local JSON draft with the original source, thread colours, front lift matrix and warnings. It cannot drive a loom directly.</p>
+</dialog>
+<script src="compiler.js"></script><script src="samples.js"></script><script src="cloth.js"></script><script src="app.js"></script>
+</html>
